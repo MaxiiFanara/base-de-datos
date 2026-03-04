@@ -1,0 +1,134 @@
+use master
+go
+
+create database FanaraMaximiliano
+go
+
+use FanaraMaximiliano
+go
+
+create table Deposito(
+Id int primary key identity,
+Nombre nvarchar(50) not null,
+)
+go
+
+
+
+
+create table DepositoProducto(
+Id int primary key identity,
+Stock int  not null,
+IdDeposito int  not null,
+IdProducto int not null
+)
+go
+
+
+
+
+create table Producto(
+Id int primary key identity,
+Nombre nvarchar(50) not null,
+IdCategoria int  not null,
+IdRubro int not null,
+)
+go
+
+
+
+create table Categoria(
+Id int primary key identity,
+Nombre nvarchar(50) not null,
+)
+go
+
+
+
+
+create table Rubro(
+Id int primary key identity,
+Nombre nvarchar(50) not null,
+)
+go
+
+insert into Rubro values('Comercio')
+insert into Rubro values('Educacion')
+
+insert into Categoria values('Indumentaria')
+insert into Categoria values('Utiles')
+
+insert into Deposito values('Deposito Indumentaria')
+insert into Deposito values('Deposito Educacion')
+
+insert into Producto values('Remera',1,1)
+insert into Producto values('Lapicera',2,2)
+
+
+insert into DepositoProducto values(40,1,1)
+insert into DepositoProducto values(20,2,2)
+go
+
+
+Create procedure SP_Deposito_GetAll
+as
+begin
+select * from Deposito
+
+end
+go 
+
+
+create procedure SP_Deposito_GetId
+@Id int
+as
+begin
+select * from Deposito
+where Id=@Id
+end
+go
+
+create procedure sp_Deposito_Insert
+@Nombre nvarchar(50)
+as
+begin
+insert into Deposito values (@Nombre)
+end
+go
+
+create procedure SP_Deposito_Update
+@Id int,
+@Nombre nvarchar(50)
+as
+begin
+update Deposito
+set Nombre=@Nombre
+where Id=@Id
+
+end
+go
+
+create procedure SP_Deposito_Delete
+@Id int
+as
+begin
+
+delete from Deposito
+where Id=@Id
+
+end
+go
+
+
+
+
+create View V_Producto
+as
+select  P.Nombre
+        ,C.Nombre as Categoria
+		,R.Nombre as Rubro
+from Producto as P
+inner join Rubro as R on R.Id= P.Id
+inner join Categoria as C on C.Id=R.Id
+
+go 
